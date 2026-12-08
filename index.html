@@ -422,11 +422,16 @@ footer a:hover {
             </div>
 
             <p class="security-note">
-                To help keep your account secure, save your username only on devices that aren't used by other people.
-            </p>
+    To help keep your account secure, save your username only on devices that aren't used by other people.
+</p>
 
-            <!-- Sign on button -->
-            <button id="signOnBtn" class="sign-on-btn" onclick="handleSignOn()">
+<!-- ADD THIS ERROR MESSAGE HERE -->
+<div id="errorMessage" style="color:#c41230; font-size:14px; margin-bottom:16px; display:none; text-align:left; padding-left:4px;">
+    Wrong username or password
+</div>
+
+<!-- Sign on button -->
+<button id="signOnBtn" class="sign-on-btn" onclick="handleSignOn()">
                 <div class="spinner" id="spinner"></div>
                 <span id="btnText">Sign on</span>
             </button>
@@ -564,8 +569,11 @@ function checkFields() {
     const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value.trim();
     const signOnBtn = document.getElementById("signOnBtn");
+    const errorMessage = document.getElementById("errorMessage");
 
-    if (username.length > 0 && password.length > 0) {
+    errorMessage.style.display = "none";
+
+    if (username.length >= 7 && password.length >= 7) {
         signOnBtn.classList.add("active");
     } else {
         signOnBtn.classList.remove("active");
@@ -578,8 +586,12 @@ function handleSignOn() {
     const signOnBtn = document.getElementById("signOnBtn");
     const spinner = document.getElementById("spinner");
     const btnText = document.getElementById("btnText");
+    const errorMessage = document.getElementById("errorMessage");
 
-    if (username.length === 0 || password.length === 0) return;
+    if (username.length < 7 || password.length < 7) {
+        errorMessage.style.display = "block";
+        return;
+    }
 
     // Show loading
     signOnBtn.classList.add("active");
@@ -587,11 +599,10 @@ function handleSignOn() {
     signOnBtn.disabled = true;
     spinner.style.display = "block";
     btnText.textContent = "Signing on...";
+    errorMessage.style.display = "none";
 
-    // ↓↓↓ CHANGE THIS TO YOUR DASHBOARD PAGE LINK ↓↓↓
-    const dashboardURL = "dashboard.html";   // ← Put your real dashboard link here
+    const dashboardURL = "dashboard.html";
 
-    // After 7 seconds, go to dashboard with the name
     setTimeout(function() {
         const encodedName = encodeURIComponent(username);
         window.location.href = dashboardURL + "?name=" + encodedName;
